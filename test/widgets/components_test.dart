@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_globe_picker/flutter_globe_picker.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -8,35 +9,52 @@ Widget _host(Widget child) => MaterialApp(home: Scaffold(body: child));
 
 void main() {
   group('GlobeFlag', () {
-    testWidgets('emoji, svg and fallback', (tester) async {
+    testWidgets('emoji and unknown flag placeholder', (tester) async {
       await tester.pumpWidget(
         _host(
           Column(
             children: [
-              const GlobeFlag(code: 'in', type: GlobeFlagType.emoji),
+              const GlobeFlag(code: 'in'),
               const GlobeFlag(code: 'zz', type: GlobeFlagType.emoji),
-              const GlobeFlag(
-                code: 'US',
-                type: GlobeFlagType.svg,
-                shape: GlobeFlagShape.circle,
-              ),
-              GlobeFlag.fromItem(
-                GlobeData.currencyByCode('EUR')!,
-                type: GlobeFlagType.svg,
-              ),
+              GlobeFlag.fromItem(GlobeData.currencyByCode('EUR')!),
             ],
           ),
         ),
       );
       expect(find.text('🇮🇳'), findsOneWidget);
       expect(find.text('\u{1F3F3}\u{FE0F}'), findsOneWidget);
-      expect(find.byType(SvgPicture), findsNWidgets(2));
-      expect(find.byType(ClipOval), findsOneWidget);
+      expect(find.text('🇪🇺'), findsOneWidget);
+      expect(find.byType(SvgPicture), findsNothing);
       expect(find.bySemanticsLabel('Flag of India'), findsOneWidget);
       expect(
         find.bySemanticsLabel('Flag of the European Union'),
         findsOneWidget,
       );
+    });
+
+    testWidgets(
+      'the default uses emoji on Windows and Linux',
+      (tester) async {
+        await tester.pumpWidget(_host(const GlobeFlag(code: 'IN')));
+        expect(find.text('🇮🇳'), findsOneWidget);
+        expect(find.byType(SvgPicture), findsNothing);
+      },
+      variant: TargetPlatformVariant({
+        TargetPlatform.windows,
+        TargetPlatform.linux,
+      }),
+    );
+
+    testWidgets('an unavailable SVG falls back to emoji', (tester) async {
+      await tester.pumpWidget(
+        DefaultAssetBundle(
+          bundle: _MissingAssetBundle(),
+          child: _host(const GlobeFlag(code: 'IN', type: GlobeFlagType.svg)),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('🇮🇳'), findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('sizes', (tester) async {
@@ -246,4 +264,9 @@ void main() {
       );
     });
   });
+}
+
+class _MissingAssetBundle extends CachingAssetBundle {
+  @override
+  Future<ByteData> load(String key) async => throw StateError('Missing $key');
 }

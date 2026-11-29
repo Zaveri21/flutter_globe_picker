@@ -1,8 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_globe_picker_example/main.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('the example app opts in to both SVG shapes', () async {
+    for (final shape in ['4x3', '1x1']) {
+      final svg = await rootBundle.loadString(
+        'packages/flutter_globe_picker/assets/flags/$shape/in.svg',
+      );
+      expect(svg, contains('<svg'));
+    }
+  });
+
   testWidgets('every gallery page opens without errors', (tester) async {
     tester.view.physicalSize = const Size(1200, 2400);
     tester.view.devicePixelRatio = 1;

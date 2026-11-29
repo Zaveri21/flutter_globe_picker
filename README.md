@@ -643,7 +643,7 @@ Month and weekday names are English by default. Pass `symbols: GlobeDateSymbols(
 ## Flags
 
 ```dart
-GlobeFlag(code: 'IN');                                    // emoji or SVG (auto)
+GlobeFlag(code: 'IN');                                    // emoji
 GlobeFlag(code: 'IN', type: GlobeFlagType.svg, width: 40);
 GlobeFlag(code: 'IN', shape: GlobeFlagShape.circle);
 GlobeFlag.fromItem(GlobeData.currencyByCode('EUR')!);     // EU flag
@@ -653,9 +653,31 @@ country.flagEmoji;        // 🇮🇳
 country.flagAssetPath();  // assets/flags/4x3/in.svg (package: flutter_globe_picker)
 ```
 
-`GlobeFlagType.auto` (the default) uses emoji on Android, iOS, macOS and the web, and SVG on Windows and Linux, where flag emoji show as letters.
+Emoji are the default for flags and pickers. To bundle SVG flags, declare the files you need in your app's `pubspec.yaml`. For example, this includes every rectangular flag and one square flag.
 
-SVG flags come from [flag-icons](https://github.com/lipis/flag-icons) (MIT) in 4:3 and 1:1 shapes. They add about 4.6 MB of uncompressed assets to your app (much less once compressed).
+```yaml
+flutter:
+  assets:
+    - packages/flutter_globe_picker/assets/flags/4x3/
+    - packages/flutter_globe_picker/assets/flags/1x1/in.svg
+```
+
+Select `GlobeFlagType.svg` on a flag or set `flagType` in `GlobePickerOptions` to use the assets. Rectangles use `4x3`. Squares and circles use `1x1`. The `auto` mode still prefers SVG on Windows and Linux and emoji elsewhere. SVG rendering falls back to emoji if an asset is unavailable. Some platforms display flag emoji as letters.
+
+If you use `GlobeFlagType.auto`, declare the SVG assets for the platforms where it prefers them. In your app's `pubspec.yaml`, use Flutter's `platforms` field to include them only on Windows and Linux. Keep just `[windows]` if you only want SVG flags in Windows builds. [Flutter platform-specific assets](https://docs.flutter.dev/ui/assets/assets-and-images#platform-specific-assets)
+
+```yaml
+flutter:
+  assets:
+    - path: packages/flutter_globe_picker/assets/flags/4x3/
+      platforms: [windows, linux]
+    - path: packages/flutter_globe_picker/assets/flags/1x1/
+      platforms: [windows, linux]
+```
+
+On the web, `defaultTargetPlatform` can reflect the browser's host OS. Select `GlobeFlagType.emoji` on the web if your SVG assets are declared only for native desktop builds.
+
+The SVG assets come from [flag-icons](https://github.com/lipis/flag-icons) (MIT).
 
 ---
 

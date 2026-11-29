@@ -17,7 +17,7 @@
 *.iml
 .DS_Store
 
-# Development only: the package ships assets/ (data, translations, flags).
+# Development only: the package ships data, translations, and opt-in SVGs.
 /.githooks/
 
 # Only the screenshots listed in pubspec.yaml ship (for the pub.dev gallery).

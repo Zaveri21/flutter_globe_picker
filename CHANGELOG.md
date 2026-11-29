@@ -1,3 +1,7 @@
+## Unreleased
+
+- Emoji flags are now the default. To keep SVG flags, declare the desired files in your app's asset manifest and select SVG mode. See the README for examples.
+
 ## 0.1.3
 
 - **Flutter 3.50.1 support:** Tested on Flutter 3.50.1 / Dart 3.14.0. The minimum SDK is now Flutter 3.50.1 / Dart 3.14.0 (the TLS certificate security fix, GHSA-frr6-h895-5pxp, is kept).

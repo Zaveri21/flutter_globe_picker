@@ -36,14 +36,13 @@ enum GlobeGroupBy {
 
 /// How flags are drawn.
 enum GlobeFlagType {
-  /// SVG flags on platforms without flag emoji (Windows, Linux), emoji
-  /// elsewhere.
+  /// Prefer SVG on Windows and Linux, and emoji elsewhere.
   auto,
 
-  /// Emoji flags. Small and fast, but Windows shows letters instead.
+  /// Emoji flags. The default. Some platforms show letters instead.
   emoji,
 
-  /// Bundled SVG flags. Look the same on every platform.
+  /// SVG flags declared in the app's assets, with emoji as a fallback.
   svg,
 }
 
@@ -66,7 +65,7 @@ class GlobeDisplay {
   const GlobeDisplay({
     this.fields,
     this.trailingFields,
-    this.flagType = GlobeFlagType.auto,
+    this.flagType = GlobeFlagType.emoji,
     this.flagShape = GlobeFlagShape.rectangle,
     this.showTitle = true,
     this.showCloseButton = true,
