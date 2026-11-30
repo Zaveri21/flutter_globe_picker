@@ -2,9 +2,9 @@ flutter_globe_picker bundles data and assets from the following projects.
 The package code itself is MIT licensed (see LICENSE).
 
 --------------------------------------------------------------------------------
-flag-icons 7.6.0 — SVG flags in assets/flags/ and capital cities
+flag-icons 7.6.0 — SVG flags in lib/assets/flags/ and capital cities
 https://github.com/lipis/flag-icons
-License: MIT (full text in assets/flags/LICENSE)
+License: MIT (full text in lib/assets/flags/LICENSE)
 
 --------------------------------------------------------------------------------
 Unicode CLDR 49 — country and currency names, ISO codes, regions, currency

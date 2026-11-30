@@ -43,5 +43,3 @@ flutter:
   assets:
     - assets/globe_data.json
     - assets/globe_translations.json
-    - assets/flags/4x3/
-    - assets/flags/1x1/

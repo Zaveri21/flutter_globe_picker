@@ -24,3 +24,6 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - packages/flutter_globe_picker/assets/flags/4x3/
+    - packages/flutter_globe_picker/assets/flags/1x1/

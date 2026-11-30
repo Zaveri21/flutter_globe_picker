@@ -30,7 +30,7 @@ class GlobePickerButton<T extends GlobeItem> extends StatelessWidget {
     this.showFlag = true,
     this.showLabel = true,
     this.showArrow = true,
-    this.flagType = GlobeFlagType.auto,
+    this.flagType = GlobeFlagType.emoji,
     this.labelBuilder,
     this.textStyle,
     this.padding = const EdgeInsets.symmetric(horizontal: 8, vertical: 6),

@@ -21,7 +21,7 @@ class GlobeListTile<T extends GlobeItem> extends StatelessWidget {
     this.locale,
     this.theme,
     this.strings = GlobeStrings.english,
-    this.flagType = GlobeFlagType.auto,
+    this.flagType = GlobeFlagType.emoji,
     this.flagShape = GlobeFlagShape.rectangle,
     this.showSelectedIndicator = true,
     this.flag,

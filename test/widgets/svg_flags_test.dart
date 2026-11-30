@@ -8,11 +8,11 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('every country has both SVG flags bundled', () {
+  test('both opt-in SVG shapes are shipped for every country', () {
     for (final country in GlobeData.countries) {
       for (final aspect in GlobeFlagAspect.values) {
         expect(
-          File(country.flagAssetPath(aspect)).existsSync(),
+          File('lib/${country.flagAssetPath(aspect)}').existsSync(),
           isTrue,
           reason: '${country.alpha2Code} ${aspect.folder}',
         );
@@ -20,8 +20,8 @@ void main() {
     }
   });
 
-  testWidgets('every bundled SVG flag parses with flutter_svg', (tester) async {
-    final files = Directory('assets/flags')
+  testWidgets('every opt-in SVG flag parses with flutter_svg', (tester) async {
+    final files = Directory('lib/assets/flags')
         .listSync(recursive: true)
         .whereType<File>()
         .where((file) => file.path.endsWith('.svg'))
@@ -39,10 +39,19 @@ void main() {
     });
   });
 
-  test('package asset key resolves', () async {
-    final data = await rootBundle.load(
-      'packages/flutter_globe_picker/assets/flags/4x3/in.svg',
-    );
-    expect(data.lengthInBytes, greaterThan(0));
-  });
+  test(
+    'default asset manifest includes the catalogues without SVG flags',
+    () async {
+      final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+      final assets = manifest.listAssets();
+      expect(
+        assets,
+        containsAll([
+          'assets/globe_data.json',
+          'assets/globe_translations.json',
+        ]),
+      );
+      expect(assets.where((key) => key.contains('assets/flags/')), isEmpty);
+    },
+  );
 }

@@ -48,7 +48,7 @@ class GlobePhoneField extends StatefulWidget {
     this.textInputAction,
     this.showExampleHint = true,
     this.showFlag = true,
-    this.flagType = GlobeFlagType.auto,
+    this.flagType = GlobeFlagType.emoji,
     this.pickerOptions = const GlobePickerOptions(),
     this.pickerBuilders,
     this.pickerMode = GlobePickerMode.bottomSheet,

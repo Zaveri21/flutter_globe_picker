@@ -5,7 +5,7 @@ import 'package:flutter_globe_picker/src/models/globe_models.dart';
 import 'package:flutter_globe_picker/src/picker/globe_picker_options.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-/// Shows a flag as an emoji or a bundled SVG.
+/// Shows a flag as an emoji or an SVG included by the application.
 ///
 /// ```dart
 /// GlobeFlag(code: 'IN');
@@ -17,7 +17,7 @@ class GlobeFlag extends StatelessWidget {
   /// European Union. Unknown codes show a neutral placeholder.
   const GlobeFlag({
     required this.code,
-    this.type = GlobeFlagType.auto,
+    this.type = GlobeFlagType.emoji,
     this.shape = GlobeFlagShape.rectangle,
     this.width = 32,
     this.height,
@@ -31,7 +31,7 @@ class GlobeFlag extends StatelessWidget {
   /// a currency (EU flag for the euro) or the main country of a dial code.
   GlobeFlag.fromItem(
     GlobeItem item, {
-    GlobeFlagType type = GlobeFlagType.auto,
+    GlobeFlagType type = GlobeFlagType.emoji,
     GlobeFlagShape shape = GlobeFlagShape.rectangle,
     double width = 32,
     double? height,
@@ -80,7 +80,7 @@ class GlobeFlag extends StatelessWidget {
   /// is already shown next to it.
   final bool excludeFromSemantics;
 
-  /// Whether [type] resolves to SVG on the current platform.
+  /// Whether [type] prefers SVG on the current platform.
   static bool usesSvg(GlobeFlagType type) => switch (type) {
     GlobeFlagType.svg => true,
     GlobeFlagType.emoji => false,
@@ -130,6 +130,7 @@ class GlobeFlag extends StatelessWidget {
       height: resolvedHeight,
       fit: BoxFit.cover,
       excludeFromSemantics: true,
+      errorBuilder: (_, _, _) => _buildEmoji(normalizedCode, resolvedHeight),
     );
     return SizedBox(
       width: width,

@@ -23,6 +23,7 @@ The pre-commit hook in `.githooks/pre-commit` runs the format check, `flutter an
 flutter_globe_picker/
 ├── lib/
 │   ├── flutter_globe_picker.dart   # the only public import: data and widgets
+│   ├── assets/flags/               # Opt-in SVG flags (4x3 and 1x1)
 │   └── src/
 │       ├── globe_data.dart         # GlobeData: loading, lookups, search, phone,
 │       │                           # formatting
@@ -39,7 +40,6 @@ flutter_globe_picker/
 │                                   # GlobePickerField, GlobePickerButton,
 │                                   # GlobePhoneField, GlobeDataLoader
 ├── assets/globe_data.json          # all the data, built by the tool, shipped
-├── assets/flags/                   # SVG flags (4x3 and 1x1), copied by the tool
 ├── example/                        # demo app with every feature
 └── test/                           # unit and widget tests
 ```
@@ -50,7 +50,7 @@ All data lives in two readable JSON files in `assets/`, which the package ships 
 
 - `assets/globe_data.json`: every country and every currency.
 - `assets/globe_translations.json`: their names in 29 languages, linked to the data by alpha-2 and currency code.
-- `assets/flags/4x3/*.svg` and `assets/flags/1x1/*.svg`: the flags.
+- `lib/assets/flags/4x3/*.svg` and `lib/assets/flags/1x1/*.svg`: the opt-in SVG flags.
 
 They were built from these sources, whose versions are listed under `sources` in `globe_data.json`:
 
